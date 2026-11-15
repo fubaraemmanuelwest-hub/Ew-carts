@@ -5,6 +5,18 @@ const FALLBACK_RATE = 1500;
 const RATE_API_URL = "https://open.er-api.com/v6/latest/USD";
 
 exports.handler = async function (event) {
+  const currency = (event.queryStringParameters?.currency || "NGN").toUpperCase();
+  if (!/^[A-Z]{3}$/.test(currency)) {
+
+  return {
+
+    statusCode: 400,
+
+    body: JSON.stringify({ error: "Invalid currency code" })
+
+  };
+
+}
 
   if (event.httpMethod !== "GET") {
 
@@ -36,7 +48,7 @@ exports.handler = async function (event) {
 
     const data = await response.json();
 
-    const rate = data.rates?.NGN;
+    const rate = data.rates?.[currency];
 
     if (
 
@@ -68,7 +80,7 @@ exports.handler = async function (event) {
 
       body: JSON.stringify({
 
-        currency: "NGN",
+        currency,
 
         baseCurrency: "USD",
 
