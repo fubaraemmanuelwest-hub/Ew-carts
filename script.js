@@ -16,7 +16,7 @@ const products = [
 
         name: "Wireless Headphones",
 
-        price: 18000,
+        price: 13.31,
 
         description: "Enjoy clear sound and wireless freedom.",
 
@@ -355,15 +355,13 @@ async function loadExchangeRate() {
 
 }
 
-function formatProductPrice(priceInNaira) {
+function formatProductPrice(priceInUSD) {
 
   if (exchangeRate === null) {
 
     return "Loading price...";
 
   }
-
-  const priceInUSD = priceInNaira / exchangeRate;
 
   return new Intl.NumberFormat("en-US", {
 
