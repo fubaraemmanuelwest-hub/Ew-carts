@@ -76,7 +76,13 @@ let cart = [];
 
 function formatPrice(price) {
 
-return exchangeRate === null || !exchangeRateIsLive ? "USD price unavailable" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price / exchangeRate);
+  return new Intl.NumberFormat("en-US", {
+
+    style: "currency",
+
+    currency: "USD"
+
+  }).format(price);
 
 }
 
